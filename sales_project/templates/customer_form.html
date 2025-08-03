@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+
+{% block title %}Add Customer{% endblock %}
+
+{% block content %}
+<h2>Add Customer</h2>
+<form method="POST">
+    {% csrf_token %}
+    <label>Name:</label><br>
+    <input type="text" name="name"><br><br>
+    <label>Contact:</label><br>
+    <input type="test" name="contact_no"><br><br>
+    <label>Email:</label><br>
+    <input type="email" name="email"><br><br>
+    <button type="submit">Save</button>
+</form>
+{% endblock %}

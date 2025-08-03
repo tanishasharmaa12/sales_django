@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+
+{% block title %}Create Bill{% endblock %}
+
+{% block content %}
+<h2>Create New Bill</h2>
+<form method="POST">
+    {% csrf_token %}
+
+    <label>Select Customer:</label><br>
+    <select name="customer" required>
+        <option value="">-- Choose Customer --</option>
+        {% for customer in customers %}
+            <option value="{{ customer.id }}">{{ customer.name }}</option>
+        {% endfor %}
+    </select><br><br>
+
+    <h3>Products:</h3>
+    {% for product in products %}
+        <div>
+            <label>{{ product.name }} (₹{{ product.price }})</label>
+            <input type="number" name="qty_{{ product.id }}" min="0" value="0">
+        </div>
+    {% endfor %}
+
+    <br>
+    <button type="submit">Generate Bill</button>
+</form>
+{% endblock %}

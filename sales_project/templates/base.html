@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{% block title %}Sales App{% endblock %}</title>
+    <style>
+        nav {
+            background-color: #333;
+            padding: 10px;
+        }
+        nav a {
+            color: white;
+            margin-right: 20px;
+            text-decoration: none;
+        }
+        nav a:hover {
+            text-decoration: underline;
+        }
+        body {
+            font-family: Arial, sans-serif;
+        }
+        .container {
+            padding: 20px;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="/">Home</a>
+        <a href="{% url 'product-create' %}">Product Form</a>
+        <a href="{% url 'product-list' %}">Product List</a>
+        <a href="{% url 'customer-create' %}">Customer Form</a>
+        <a href="{% url 'customer-list' %}">Customer List</a>
+        <a href="/products/bill/create/">Create Bill</a>
+    </nav>
+
+    <div class="container">
+        {% block content %}{% endblock %}
+    </div>
+</body>
+</html>
